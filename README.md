@@ -17,6 +17,8 @@ This repository contains a FastAPI and JavaScript website for browsing and manag
 ### Features
 
 - Browse activities and filter by category, day, and time.
+- Filter activities by Beginner, Intermediate, or Advanced difficulty.
+- Switch between light and dark themes.
 - Sign up and unregister students with teacher authentication.
 - Search the activity catalog.
 - Customize Copilot for repository-specific tasks.
