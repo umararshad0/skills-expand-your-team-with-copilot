@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoryFilters = document.querySelectorAll(".category-filter");
   const dayFilters = document.querySelectorAll(".day-filter");
   const timeFilters = document.querySelectorAll(".time-filter");
+  const difficultyFilters = document.querySelectorAll(".difficulty-filter");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
 
   // Authentication elements
   const loginButton = document.getElementById("login-button");
@@ -40,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let searchQuery = "";
   let currentDay = "";
   let currentTimeRange = "";
+  let currentDifficulty = "all";
 
   // Authentication state
   let currentUser = null;
@@ -65,6 +69,28 @@ document.addEventListener("DOMContentLoaded", () => {
       currentTimeRange = activeTimeFilter.dataset.time;
     }
   }
+
+  function initializeTheme() {
+    const savedTheme = localStorage.getItem("theme");
+    const useDarkTheme = savedTheme === "dark";
+    document.body.classList.toggle("dark-theme", useDarkTheme);
+    themeIcon.textContent = useDarkTheme ? "☀️" : "🌙";
+    themeToggle.setAttribute(
+      "aria-label",
+      useDarkTheme ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const useDarkTheme = !document.body.classList.contains("dark-theme");
+    document.body.classList.toggle("dark-theme", useDarkTheme);
+    localStorage.setItem("theme", useDarkTheme ? "dark" : "light");
+    themeIcon.textContent = useDarkTheme ? "☀️" : "🌙";
+    themeToggle.setAttribute(
+      "aria-label",
+      useDarkTheme ? "Switch to light mode" : "Switch to dark mode"
+    );
+  });
 
   // Function to set day filter
   function setDayFilter(day) {
@@ -420,6 +446,14 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(allActivities).forEach(([name, details]) => {
       const activityType = getActivityType(name, details.description);
 
+      if (currentDifficulty === "all") {
+        if (details.difficulty) {
+          return;
+        }
+      } else if (details.difficulty !== currentDifficulty) {
+        return;
+      }
+
       // Apply category filter
       if (currentFilter !== "all" && activityType !== currentFilter) {
         return;
@@ -505,6 +539,9 @@ document.addEventListener("DOMContentLoaded", () => {
         ${typeInfo.label}
       </span>
     `;
+    const difficultyHtml = details.difficulty
+      ? `<span class="difficulty-tag">${details.difficulty}</span>`
+      : "";
 
     // Create capacity indicator
     const capacityIndicator = `
@@ -521,6 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activityCard.innerHTML = `
       ${tagHtml}
+      ${difficultyHtml}
       <h4>${name}</h4>
       <p>${details.description}</p>
       <p class="tooltip">
@@ -638,6 +676,15 @@ document.addEventListener("DOMContentLoaded", () => {
       // Update current time filter and fetch activities
       currentTimeRange = button.dataset.time;
       fetchActivities();
+    });
+  });
+
+  difficultyFilters.forEach((button) => {
+    button.addEventListener("click", () => {
+      difficultyFilters.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      currentDifficulty = button.dataset.difficulty;
+      displayFilteredActivities();
     });
   });
 
@@ -862,6 +909,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // Initialize app
+  initializeTheme();
   checkAuthentication();
   initializeFilters();
   fetchActivities();

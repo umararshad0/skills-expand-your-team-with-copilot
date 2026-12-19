@@ -34,6 +34,7 @@ def init_database():
 initial_activities = {
     "Manga Maniacs": {
         "description": "Unleash your imagination with epic manga adventures, unforgettable heroes, and creative stories that leap off the page.",
+        "difficulty": "Beginner",
         "schedule": "Tuesdays, 5:00 PM - 6:30 PM",
         "schedule_details": {
             "days": ["Tuesday"],
@@ -45,6 +46,7 @@ initial_activities = {
     },
     "Chess Club": {
         "description": "Learn strategies and compete in chess tournaments",
+        "difficulty": "Beginner",
         "schedule": "Mondays and Fridays, 3:15 PM - 4:45 PM",
         "schedule_details": {
             "days": ["Monday", "Friday"],
@@ -56,6 +58,7 @@ initial_activities = {
     },
     "Programming Class": {
         "description": "Learn programming fundamentals and build software projects",
+        "difficulty": "Intermediate",
         "schedule": "Tuesdays and Thursdays, 7:00 AM - 8:00 AM",
         "schedule_details": {
             "days": ["Tuesday", "Thursday"],
@@ -144,6 +147,7 @@ initial_activities = {
     },
     "Weekend Robotics Workshop": {
         "description": "Build and program robots in our state-of-the-art workshop",
+        "difficulty": "Advanced",
         "schedule": "Saturdays, 10:00 AM - 2:00 PM",
         "schedule_details": {
             "days": ["Saturday"],
